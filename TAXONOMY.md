@@ -15,7 +15,7 @@ Money also pays for things that are not papers: training, org overhead, security
 | 2 | Truthfulness, Reliability and XAI | No (context) |
 | 3 | General Capabilities | No (denominator) |
 | 4 | AI Safety (Frontier and Misalignment) | **Yes** |
-| 5 | **[ADDED]** Unallocated general support | Split by rule, see below |
+| 5 | **[ADDED, then replaced 2026-12-12]** General support. Now takes the recipient org primary subdomain and score (see DECISIONS.md) | via org score |
 
 Class definitions, examples and the critical boundary rules are the user's, unchanged.
 Full text: `docs/taxonomy_user_original.md`. Typed version: `src/taxonomy.py`.
@@ -49,9 +49,7 @@ Central estimate sums scores 2 and 3. High estimate adds score 1. Low estimate u
 
 1. **One dollar, one count.** A regrant is counted once, at the last recipient. Funder-to-fund transfers are removed.
 2. **Smallest unit wins.** Classify at the grant level if a description exists. Else at the org level.
-3. **Class 5 split.** A general-support grant takes the recipient org's split. The org split comes from its
-   own reports (990 program descriptions, annual reports). Each split is written in `data/clean/org_splits.csv`
-   with its source.
+3. **General support.** Takes the recipient org primary focus and a 1-3 score (`ORGS` in `src/classify.py`).
 4. **Multi-topic grants.** Split equally across named subdomains unless the source gives shares.
 5. **Year.** The year the grant was awarded, not paid. Multi-year grants are spread evenly over stated years.
 6. **Dollars.** All values in constant 2025 USD (BLS CPI-U annual average). GBP converted at the annual average
