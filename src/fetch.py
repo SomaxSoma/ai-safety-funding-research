@@ -156,6 +156,7 @@ DOCS = {
     "uk_alignment_project.html": "https://alignmentproject.aisi.gov.uk/",
     "uk_85m_challenge_fund.html": "https://www.gov.uk/government/news/cutting-edge-research-on-ai-security-bolstered-with-new-challenge-fund-to-ramp-up-public-trust-and-adoption",
     "us_crs_nist_fy2027.html": "https://www.everycrsreport.com/files/2026-11-18_IF13355_e582ee3e9ac20ecd8f6f41263f7fd78ad0accc77.html",
+    "us_nist_vcat_budget_2024_06.pdf": "https://www.nist.gov/system/files/documents/2024/06/07/10.VCAT%20Budget%20slides-June2024.pdf",
     "cg_urgently_scaling_2026.html": "https://coefficientgiving.org/research/were-urgently-scaling-our-work-on-ai-and-biosecurity/",
     "cg_approach_ai_safety_2025.html": "https://coefficientgiving.org/research/our-approach-to-ai-safety-and-security/",
     "cg_fund_ntai.html": "https://coefficientgiving.org/funds/navigating-transformative-ai/",
