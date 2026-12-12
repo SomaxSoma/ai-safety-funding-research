@@ -1,5 +1,6 @@
 [project]
 name = "ai-safety-funding-research"
+license = "MIT"
 version = "0.1.0"
 description = "US/UK AI safety funding 2015-2027: raw-data pipeline, validation, forecast"
 requires-python = ">=3.12"

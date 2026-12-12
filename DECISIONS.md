@@ -124,3 +124,8 @@
 - Decision: hand-entered numbers live in data/manual/, generated files in data/clean/; every generated file comes from src/; src/run.py runs all steps.
 - Alternatives: keep hand inputs in data/clean; a Makefile.
 - Why: a reader must see which numbers were typed by a person and which were computed. A Python runner needs no extra tool on Windows.
+
+## 2026-12-12 Licenses: MIT for code, CC BY 4.0 for data and text
+- Decision: MIT for src/; CC BY 4.0 for data/manual, data/clean, research, docs and reports; data/raw excluded.
+- Alternatives: no license; one license for all; CC0 for data.
+- Why: user chose MIT + CC BY. data/raw is other organizations' material and cannot be relicensed.

@@ -83,3 +83,8 @@ Download it from the [DOL LCA disclosure page](https://www.dol.gov/agencies/eta/
 Coefficient Giving grants database, Survival and Flourishing Fund, EA Funds, NSF Award API, UKRI Gateway to Research,
 ProPublica Nonprofit Explorer (IRS 990), NIST budget documents, UK government announcements, FRED (CPI-U, USD/GBP),
 OpenAlex, US DOL LCA disclosure data and h1bdata.info, SEC XBRL, Epoch AI. Field census and independent estimate: Stephen McAleese (LessWrong).
+
+## License
+- Code (`src/`): MIT, see [LICENSE](LICENSE).
+- Data and text (`data/manual/`, `data/clean/`, `research/`, `docs/`, reports): CC BY 4.0, see [LICENSE-DATA.md](LICENSE-DATA.md).
+- `data/raw/` holds other organizations' files under their own terms. It is not covered by either license.

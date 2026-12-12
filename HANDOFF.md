@@ -47,5 +47,6 @@ Known gaps:
 ## Next
 - 2026-12-12: Commit emails rewritten to GitHub noreply (local git config set to it). Repo made public: https://github.com/SomaxSoma/ai-safety-funding-research
 - 2026-12-12: Repo restructured: README.md; hand-entered inputs moved to data/manual/; taxonomy to docs/taxonomy.md; h1b parsing and 990 check moved into src (careers.h1b, src/validate.py); `uv run python -m src.run` rebuilds all outputs (verified identical). Old email history purged locally (backup branch, refs/original, reflog, gc).
+- 2026-12-12: Licenses added: LICENSE (MIT, code), LICENSE-DATA.md (CC BY 4.0, data and text; data/raw excluded).
 - All planned steps done. Open: global scope; earlier DOL quarters; venture funding of safety startups; verify X leads (OpenAI Foundation grants). aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
 - Open: lab-internal safety spend has no public source. Plan is a headcount x salary estimate with a wide range.
