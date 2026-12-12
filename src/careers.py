@@ -44,6 +44,16 @@ SAFETY_PHRASES = (
     "deceptive_alignment",
     "dangerous_capabilities",
 )
+DOL_FILE = RAW / "dol_lca/LCA_Disclosure_Data_FY2026_Q4.xlsx"  # filings received mostly Jun-Sep 2026; not in git (80 MB)
+DOL_EMPLOYERS = {
+    "OPENAI": "OpenAI",
+    "ANTHROPIC": "Anthropic",
+    "X.AI": "xAI",
+    "GOOGLE LLC": "Google",
+    "META PLATFORMS": "Meta",
+    "MICROSOFT CORP": "Microsoft",
+    "FAR AI|GOODFIRE": "Safety orgs",
+}
 CENSUS_FTE_2025 = 604 + 489  # technical active + non-technical, all countries (census does not split US/UK)
 
 
@@ -53,6 +63,41 @@ def pay() -> pd.DataFrame:
     return (
         d.groupby(["group", "year"])
         .salary.agg(n="count", p25=lambda s: s.quantile(0.25), median="median", p75=lambda s: s.quantile(0.75))
+        .reset_index()
+    )
+
+
+def dol() -> pd.DataFrame:
+    """Raw DOL LCA file: wage range (h1bdata shows only the lower end), prevailing wage, wage level."""
+    d = pd.read_excel(
+        DOL_FILE,
+        engine="calamine",
+        usecols=[
+            "CASE_STATUS",
+            "EMPLOYER_NAME",
+            "WAGE_RATE_OF_PAY_FROM",
+            "WAGE_RATE_OF_PAY_TO",
+            "WAGE_UNIT_OF_PAY",
+            "PREVAILING_WAGE",
+            "PW_WAGE_LEVEL",
+        ],
+    )
+    d = d[(d.CASE_STATUS == "Certified") & (d.WAGE_UNIT_OF_PAY == "Year")]
+    name = d.EMPLOYER_NAME.str.upper()
+    d = d.assign(group=None, top=d.WAGE_RATE_OF_PAY_TO.fillna(d.WAGE_RATE_OF_PAY_FROM))
+    for pattern, group in DOL_EMPLOYERS.items():
+        d.loc[name.str.contains(pattern, na=False) & ~name.str.contains("UPSCALE", na=False), "group"] = group
+    d = d[d.group.notna()].assign(mid=lambda x: (x.WAGE_RATE_OF_PAY_FROM + x.top) / 2)
+    return (
+        d.groupby("group")
+        .agg(
+            n=("mid", "size"),
+            pay_from=("WAGE_RATE_OF_PAY_FROM", "median"),
+            pay_to=("top", "median"),
+            pay_mid=("mid", "median"),
+            prevailing=("PREVAILING_WAGE", "median"),
+            level_iv_share=("PW_WAGE_LEVEL", lambda s: (s == "IV").mean()),
+        )
         .reset_index()
     )
 
@@ -72,7 +117,9 @@ def papers() -> pd.DataFrame:
 
 
 def main() -> None:
-    p, w = pay(), papers()
+    p, w, lca = pay(), papers(), dol()
+    lca.to_csv(CLEAN / "dol_pay.csv", index=False)
+    print(lca.round(2).to_string(index=False))
     p.to_csv(CLEAN / "pay.csv", index=False)
     w.to_csv(CLEAN / "papers.csv", index=False)
     print(p.pivot_table(index="year", columns="group", values="median").round(-3).to_string())

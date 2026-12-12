@@ -104,3 +104,8 @@
 - Decision: divide 2025 total funding by the McAleese census FTE count and compare with loaded cost per researcher.
 - Alternatives: rely on insider statements from X only.
 - Why: statements are leads; the ratio is a number from sources already in the study. Both views are reported.
+
+## 2026-12-12 python-calamine to read the DOL file
+- Decision: add python-calamine (project venv only) and read the xlsx with pandas.
+- Alternatives: openpyxl (slower on 80 MB); stdlib zip/xml parser (more code); skip the file.
+- Why: user approved; fastest reader, one line of code. Raw file shows pay ranges that h1bdata hides.

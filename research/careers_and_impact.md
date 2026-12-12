@@ -20,6 +20,25 @@ Source: h1bdata.info mirror of DOL LCA disclosure data. Base pay excludes equity
 - Most filings with "safety" in the title are Trust and Safety (content moderation). That is not AI safety in the taxonomy.
 - Anthropic Fellows pay about $3,850/week (X lead #9, not verified).
 
+### 1b. Raw DOL file (FY2026 Q4, filings received mostly Jun-Sep 2026, certified, annual pay)
+Source: `data/raw/dol_lca/LCA_Disclosure_Data_FY2026_Q4.xlsx` (sha256 in manifest; not in git). Output `data/clean/dol_pay.csv`.
+
+| Employer | Filings | Pay range low (median) | Pay range high (median) | Midpoint | Prevailing wage | Level IV share |
+|---|---|---|---|---|---|---|
+| OpenAI | 72 | $250k | $460k | $355k | $162k | 6% |
+| Anthropic | 46 | $193k | $350k | $280k | $181k | 41% |
+| Meta | 888 | $224k | $224k | $224k | $166k | 40% |
+| xAI | 24 | $213k | $220k | $215k | $150k | 17% |
+| Google | 1,592 | $213k | $213k | $213k | $187k | 34% |
+| Microsoft | 976 | $179k | $179k | $179k | $149k | 16% |
+| FAR AI + Goodfire | 2 | $186k | $265k | $225k | $185k | 50% |
+
+- New finding: OpenAI and Anthropic file wide pay ranges. h1bdata shows only the low end. So section 1 understates lab pay.
+- Midpoints ($280k, $355k) average about $317k. The lab estimate uses $300k base. The assumption holds; no change.
+- OpenAI pays about 2.2x the government prevailing wage at the midpoint. Big tech pays 1.1-1.35x.
+- h1bdata had only 2 of 52 Anthropic and 0 of 73 OpenAI filings from Jun-Sep 2026. It lags by months.
+- Only one quarter is in this file. Earlier quarters would need more DOL files.
+
 ## 2. Research output (OpenAlex, US + UK institutions, phrase in title or abstract)
 | Phrase | 2021 | 2023 | 2025 | 2026 |
 |---|---|---|---|---|
@@ -80,4 +99,4 @@ Disadvantages and risks:
 ## Limits
 - H-1B data covers only visa holders, about a minority of US staff. Pay of US citizens may differ.
 - Phrase search misses papers that do safety work without the phrase.
-- The DOL raw LCA file (FY2026 Q4) is on disk but not parsed: it needs an Excel reader library.
+- The DOL raw file covers one quarter only. Safety nonprofits have 2 filings in it.
