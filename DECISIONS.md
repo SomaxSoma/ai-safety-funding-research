@@ -99,3 +99,8 @@
 - Decision: pick the method with lowest median absolute error over 2018-2023 origins; bootstrap last five log growth rates for the band.
 - Alternatives: fixed CAGR; ARIMA; Monte Carlo on named scenarios.
 - Why: 12 data points do not support ARIMA. A backtest shows how wrong each method was, which a fixed choice does not.
+
+## 2026-12-12 Talent vs money tested as funding per census FTE
+- Decision: divide 2025 total funding by the McAleese census FTE count and compare with loaded cost per researcher.
+- Alternatives: rely on insider statements from X only.
+- Why: statements are leads; the ratio is a number from sources already in the study. Both views are reported.

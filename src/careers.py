@@ -1,0 +1,94 @@
+"""Careers and research output. Output: data/clean/pay.csv, data/clean/papers.csv, data/clean/per_researcher.csv.
+
+Pay: US H-1B wage filings (h1bdata.info mirror of DOL LCA data, parsed into data/clean/h1b.csv). Base pay only.
+Papers: OpenAlex works by year, institutions in US or GB, phrase in title or abstract.
+Funding per researcher: central funding / McAleese census FTE for 2025 (technical 604 active + non-technical 489).
+
+Usage: uv run python -m src.careers
+"""
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+RAW = Path("data/raw")
+CLEAN = Path("data/clean")
+YEARS = range(2019, 2027)
+EMPLOYERS = {
+    "em_anthropic.html": "Anthropic",
+    "em_openai.html": "OpenAI",
+    "em_google_llc_research_scientist.html": "Google Research Scientist",
+    "em_google_llc_research_engineer.html": "Google Research Engineer",
+    **dict.fromkeys(
+        [
+            f"em_{s}.html"
+            for s in (
+                "far_ai",
+                "redwood_research",
+                "machine_intelligence_research",
+                "model_evaluation_and_threat_research",
+                "center_for_ai_safety",
+                "goodfire",
+            )
+        ],
+        "Safety nonprofits and startups",
+    ),
+}
+SAFETY_PHRASES = (
+    "ai_safety",
+    "ai_alignment",
+    "mechanistic_interpretability",
+    "scalable_oversight",
+    "reward_hacking",
+    "deceptive_alignment",
+    "dangerous_capabilities",
+)
+CENSUS_FTE_2025 = 604 + 489  # technical active + non-technical, all countries (census does not split US/UK)
+
+
+def pay() -> pd.DataFrame:
+    d = pd.read_csv(CLEAN / "h1b.csv").assign(group=lambda x: x.file.map(EMPLOYERS))
+    d = d[d.group.notna() & d.year.isin(YEARS) & (d.salary > 0)]
+    return (
+        d.groupby(["group", "year"])
+        .salary.agg(n="count", p25=lambda s: s.quantile(0.25), median="median", p75=lambda s: s.quantile(0.75))
+        .reset_index()
+    )
+
+
+def papers() -> pd.DataFrame:
+    def counts(path: Path) -> dict[int, int]:
+        return {int(g["key"]): int(g["count"]) for g in json.loads(path.read_text(encoding="utf-8"))["group_by"]}
+
+    total = counts(RAW / "openalex/all_us_gb.json")
+    rows = [
+        {"phrase": p.stem, "year": y, "papers": n, "per_million": n / total[y] * 1e6}
+        for p in sorted((RAW / "openalex").glob("*.json"))
+        if p.stem != "all_us_gb"
+        for y, n in counts(p).items()
+    ]
+    return pd.DataFrame(rows).sort_values(["phrase", "year"])
+
+
+def main() -> None:
+    p, w = pay(), papers()
+    p.to_csv(CLEAN / "pay.csv", index=False)
+    w.to_csv(CLEAN / "papers.csv", index=False)
+    print(p.pivot_table(index="year", columns="group", values="median").round(-3).to_string())
+    print(p.groupby("group").n.sum().to_string())
+    wide = w.pivot_table(index="year", columns="phrase", values="papers").fillna(0).astype(int)
+    print(wide.loc[2019:].to_string())
+    safety = w[w.phrase.isin(SAFETY_PHRASES)].groupby("year").papers.sum()
+    llm = w[w.phrase == "large_language_model"].set_index("year").papers
+    print("core safety papers / LLM papers:", (safety / llm).loc[2021:].round(3).to_dict())
+
+    a = pd.read_csv(CLEAN / "annual.csv")
+    total25 = a[(a.view == "committed") & (a.year == 2025)][["low", "central", "high"]].sum()  # noqa: PLR2004
+    per = (total25 / CENSUS_FTE_2025).rename("usd_per_fte_2025")
+    per.to_csv(CLEAN / "per_researcher.csv")
+    print((per / 1e3).round(0).to_string())
+
+
+if __name__ == "__main__":
+    main()
