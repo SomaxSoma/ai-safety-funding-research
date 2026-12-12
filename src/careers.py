@@ -1,13 +1,15 @@
-"""Careers and research output. Output: data/clean/pay.csv, data/clean/papers.csv, data/clean/per_researcher.csv.
+"""Careers and research output. Output in data/clean: h1b.csv, pay.csv, dol_pay.csv, papers.csv, per_researcher.csv.
 
-Pay: US H-1B wage filings (h1bdata.info mirror of DOL LCA data, parsed into data/clean/h1b.csv). Base pay only.
+Pay: US H-1B wage filings (h1bdata.info mirror of DOL LCA data, parsed into data/clean/h1b.csv by h1b()). Base pay only.
 Papers: OpenAlex works by year, institutions in US or GB, phrase in title or abstract.
 Funding per researcher: central funding / McAleese census FTE for 2025 (technical 604 active + non-technical 489).
 
 Usage: uv run python -m src.careers
 """
 
+import html
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -55,6 +57,32 @@ DOL_EMPLOYERS = {
     "FAR AI|GOODFIRE": "Safety orgs",
 }
 CENSUS_FTE_2025 = 604 + 489  # technical active + non-technical, all countries (census does not split US/UK)
+
+
+def h1b() -> pd.DataFrame:
+    """One row per filing from the saved h1bdata.info result pages; duplicates across pages dropped by case id."""
+    rows = []
+    for f in sorted((RAW / "h1b").glob("*.html")):
+        for tr in re.findall(r"<tr><td>.*?</tr>", f.read_text(encoding="utf-8", errors="ignore"), flags=re.DOTALL):
+            cells = [
+                html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.DOTALL)
+            ]
+            case = re.search(r"details\.php\?id=([\w-]+)", tr)
+            if len(cells) >= 6 and case:  # noqa: PLR2004 - employer, title, salary, location, submit, start
+                rows.append(
+                    {
+                        "employer": cells[0],
+                        "title": cells[1],
+                        "salary": float(cells[2].replace(",", "") or 0),
+                        "location": cells[3],
+                        "submit": cells[4],
+                        "start": cells[5],
+                        "case": case.group(1),
+                        "file": f.name,
+                    }
+                )
+    d = pd.DataFrame(rows).drop_duplicates("case")
+    return d.assign(year=pd.to_datetime(d.submit, format="%m/%d/%Y", errors="coerce").dt.year)
 
 
 def pay() -> pd.DataFrame:
@@ -117,6 +145,7 @@ def papers() -> pd.DataFrame:
 
 
 def main() -> None:
+    h1b().to_csv(CLEAN / "h1b.csv", index=False)
     p, w, lca = pay(), papers(), dol()
     lca.to_csv(CLEAN / "dol_pay.csv", index=False)
     print(lca.round(2).to_string(index=False))

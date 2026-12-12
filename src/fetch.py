@@ -147,7 +147,7 @@ H1B_TITLES = ["ALIGNMENT", "AI SAFETY", "INTERPRETABILITY", "TRUST AND SAFETY", 
 SEC_CIKS = {"msft": 789019, "googl": 1652044, "meta": 1326801, "amzn": 1018724}
 
 # Primary documents with no API (government budgets, funder self-reports).
-# Numbers are read from these by hand into data/clean/manual.csv.
+# Numbers are read from these by hand into data/manual/government_lines.csv.
 DOCS = {
     "uk_aisi_about.html": "https://www.aisi.gov.uk/about",
     "uk_aisi_grants.html": "https://www.aisi.gov.uk/grants",

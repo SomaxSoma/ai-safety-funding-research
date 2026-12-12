@@ -13,7 +13,7 @@ Pipeline: `src/parse.py` -> `data/clean/flows.csv` (6,333 grants) -> `src/classi
 77% of safety dollars rest on org identity or manual review. 8.3% have subdomain "unspecified".
 
 ## Manual review
-- Reviewed the 80 largest safety grants (63% of safety dollars) by hand. 13 overrides, each with a reason in `data/clean/overrides.csv`.
+- Reviewed the 80 largest safety grants (63% of safety dollars) by hand. 13 overrides, each with a reason in `data/manual/overrides.csv`.
 - Reviewed every NSF/UKRI row labeled safety (93 rows).
 
 ## Random audit (seed 7, 40 philanthropy rows)

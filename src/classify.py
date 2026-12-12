@@ -1,7 +1,7 @@
 """Label every flow with the taxonomy. Output: data/clean/labeled.csv.
 
 Order of evidence, strongest first:
-  1. manual override (data/clean/overrides.csv, each with a reason)
+  1. manual override (data/manual/overrides.csv, each with a reason)
   2. transfer to a funder whose own grants are in the data
   3. known recipient org (ORGS: primary focus of the org)
   4. text keywords, read with the funder's intent (safety funder vs general science funder)
@@ -19,7 +19,7 @@ import pandas as pd
 from src.taxonomy import Capabilities, Ethics, Label, NotAI, Reliability, Safety, Score, Subdomain, Transfer
 
 FLOWS = Path("data/clean/flows.csv")
-OVERRIDES = Path("data/clean/overrides.csv")
+OVERRIDES = Path("data/manual/overrides.csv")
 OUT = Path("data/clean/labeled.csv")
 Method = Literal["override", "transfer", "org", "keyword", "funder_intent"]
 

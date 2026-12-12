@@ -121,8 +121,11 @@ FUNDER_GROUP = {
 
 
 def government(p: Prices) -> pd.DataFrame:
-    """manual.csv rows. CAISI component overlaps the broad NIST AI line, so the broad line keeps only the remainder."""
-    m = pd.read_csv(CLEAN / "manual.csv")
+    """data/manual/government_lines.csv rows.
+
+    The CAISI component overlaps the broad NIST AI line, so the broad line keeps only the remainder.
+    """
+    m = pd.read_csv(Path("data/manual/government_lines.csv"))
     m = m[(m.basis.str.startswith(("enacted", "bounded", "stated", "announced", "assumed")))].copy()
     broad = (m.line.str.startswith("NIST AI measurement")) & (m.year == 2026)  # noqa: PLR2004
     m.loc[broad, "amount"] -= m[(m.line == "CAISI component") & (m.year == 2026)].amount.sum()  # noqa: PLR2004

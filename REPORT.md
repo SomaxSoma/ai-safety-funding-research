@@ -34,7 +34,7 @@ Built 2026-12-12. All money in constant 2025 US dollars, by award year, US and U
 - Lab-internal estimate and forecast: `research/labs_and_forecast.md`
 - Careers, papers, drivers, impact: `research/careers_and_impact.md`
 - Classification audit: `research/classification_audit.md`
-- Taxonomy: `TAXONOMY.md`
+- Taxonomy: `docs/taxonomy.md`
 - Leads from X (not used as data): `research/x_signals.md`
 
 ## Limits

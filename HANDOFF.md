@@ -6,7 +6,7 @@ Project 2027 with a backtested model. Connect funding to jobs, pay and societal 
 Deliver a reproducible repo, a markdown report and a plotly HTML report.
 
 ## Context
-- Taxonomy: `TAXONOMY.md` (user Classes 1-4 plus additions). Only Class 4 counts as safety.
+- Taxonomy: `docs/taxonomy.md` (user Classes 1-4 plus additions). Only Class 4 counts as safety.
 - Scope: US and UK only. Global is a stated limitation.
 - Stack: Python 3.12 via uv (`uv sync`), pandas, plotly, httpx. `uv run mypy src` (strict) and `uv run ruff check src` (ALL rules) must pass.
 - Code style: frozen dataclasses with Literal `kind` tags (discriminated unions), `match` with exhaustiveness. Linear pipeline, few branches.
@@ -15,11 +15,11 @@ Deliver a reproducible repo, a markdown report and a plotly HTML report.
 - User works step by step. Check in with the user after each step.
 
 ## Done
-- 2026-12-12: Step 1. Repo, venv, strict lint config, taxonomy (`TAXONOMY.md`, `src/taxonomy.py`).
+- 2026-12-12: Step 1. Repo, venv, strict lint config, taxonomy (`docs/taxonomy.md`, `src/taxonomy.py`).
 - 2026-12-12: Step 2. Raw data fetched by `uv run python -m src.fetch` (537 files, 22 MB, `data/raw/manifest.csv` has URL + sha256). X leads in `research/x_signals.md`.
 - 2026-12-12: Gap fixes. CAISI numbers from CRS. CG self-reported totals saved (2024 $168M, 2025 $351M, 2026 >$1B). DOL raw LCA file waits on a manual save in the browser pane.
 - 2026-12-12: Step 3. `src/parse.py` (6,333 grants, 5 sources) and `src/classify.py` (taxonomy labels, transfers removed, 13 manual overrides). Audit in `research/classification_audit.md`: 90% class accuracy on a random sample; CG bottom-up 2024 = 84% of CG self-report.
-- 2026-12-12: Government lines in `data/clean/manual.csv` (file + page per figure). US CAISI: FY24 $10.0M, FY25 $10M (range 10-18), FY26 $11.0M, FY27 request $27-28M. UK AISI £66m/yr; Taskforce £100m (2023).
+- 2026-12-12: Government lines in `data/manual/government_lines.csv` (file + page per figure). US CAISI: FY24 $10.0M, FY25 $10M (range 10-18), FY26 $11.0M, FY27 request $27-28M. UK AISI £66m/yr; Taskforce £100m (2023).
 - 2026-12-12: Step 4. `src/aggregate.py` -> `data/clean/annual.csv` (committed and disbursed views; low/central/high; 2025 USD). FLI added from 990s. Validation in `research/validation.md`: 990 coverage 59%; matches McAleese on SFF, LTFF, NSF; CG gap is definitional. Central: 2024 $332M, 2025 $476M, 2026 $1.1B (excl. labs).
 - 2026-12-12: Step 5. Lab-internal estimate (census FTE x H-1B pay x loaded cost; 2025 central $132M). `src/forecast.py`: backtest picks log-linear (MdAPE 40%, bias -35%). 2027 central total ~$1.5B point, funded p10-p90 $1.3-2.7B. Notes in `research/labs_and_forecast.md`. DOL LCA FY2026 Q4 xlsx saved by user, in manifest, not committed (gitignored, 80 MB).
 - 2026-12-12: Step 6. `src/careers.py`: H-1B pay by employer group, OpenAlex paper counts, funding per census FTE ($556k central 2025). Notes in `research/careers_and_impact.md`.
@@ -46,5 +46,6 @@ Known gaps:
 
 ## Next
 - 2026-12-12: Commit emails rewritten to GitHub noreply (local git config set to it). Repo made public: https://github.com/SomaxSoma/ai-safety-funding-research
+- 2026-12-12: Repo restructured: README.md; hand-entered inputs moved to data/manual/; taxonomy to docs/taxonomy.md; h1b parsing and 990 check moved into src (careers.h1b, src/validate.py); `uv run python -m src.run` rebuilds all outputs (verified identical). Old email history purged locally (backup branch, refs/original, reflog, gc).
 - All planned steps done. Open: global scope; earlier DOL quarters; venture funding of safety startups; verify X leads (OpenAI Foundation grants). aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
 - Open: lab-internal safety spend has no public source. Plan is a headcount x salary estimate with a wide range.

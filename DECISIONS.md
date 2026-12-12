@@ -119,3 +119,8 @@
 - Decision: rewrite all commit emails to the GitHub noreply address, force-push, then make the repo public.
 - Alternatives: make it public as is (personal email exposed); keep it private.
 - Why: user asked for a public repo and chose to hide the personal email first.
+
+## 2026-12-12 Repo layout: raw / manual / clean, one pipeline command
+- Decision: hand-entered numbers live in data/manual/, generated files in data/clean/; every generated file comes from src/; src/run.py runs all steps.
+- Alternatives: keep hand inputs in data/clean; a Makefile.
+- Why: a reader must see which numbers were typed by a person and which were computed. A Python runner needs no extra tool on Windows.

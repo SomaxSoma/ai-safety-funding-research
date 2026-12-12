@@ -1,4 +1,4 @@
-"""Typed taxonomy. See TAXONOMY.md. Only Safety rows count toward the safety total."""
+"""Typed taxonomy. See docs/taxonomy.md. Only Safety rows count toward the safety total."""
 
 from dataclasses import dataclass
 from typing import Literal
