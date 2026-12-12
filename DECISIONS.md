@@ -44,3 +44,8 @@
 - Decision: use the free shared budget.
 - Alternatives: register a key with the user's email.
 - Why: the needed queries are few (16). Registering would send the user's email to a third party.
+
+## 2026-12-12 Gap fixes
+- Decision: CAISI numbers come from CRS IF13355 (FY2026 enacted AI measurement $56M; FY2027 request $73M incl. $16M CAISI; House FY2027 up to $15M CAISI). Senate FY26 summary gives NIST total only ($1.605B), no CAISI line. Amazon tech expense is not in SEC XBRL, so Amazon uses capex only.
+- Alternatives: NIST FY2026 budget PDF (commerce.gov sits behind a Cloudflare human check); spoofed browser downloads (refused).
+- Why: CRS is a primary congressional source and covers the lines needed.

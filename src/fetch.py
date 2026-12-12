@@ -139,7 +139,9 @@ H1B_EMPLOYERS = [
     "Model Evaluation and Threat Research",
     "Center for AI Safety",
     "Machine Intelligence Research",
+    "X.AI Corp",
 ]
+H1B_EMPLOYER_TITLES = [("Google LLC", "Research Scientist"), ("Google LLC", "Research Engineer")]
 H1B_TITLES = ["ALIGNMENT", "AI SAFETY", "INTERPRETABILITY", "TRUST AND SAFETY", "RED TEAM"]
 
 SEC_CIKS = {"msft": 789019, "googl": 1652044, "meta": 1326801, "amzn": 1018724}
@@ -191,6 +193,7 @@ def jobs() -> list[Job]:
         Static("openalex", f"{oa}publication_year:2015-2026{oa_geo}", "all_us_gb.json"),
         *[Static("h1b", f"{h1b}&job=&em={q(e)}", f"em_{slug(e)}.html") for e in H1B_EMPLOYERS],
         *[Static("h1b", f"{h1b}&em=&job={q(t)}", f"job_{slug(t)}.html") for t in H1B_TITLES],
+        *[Static("h1b", f"{h1b}&em={q(e)}&job={q(t)}", f"em_{slug(e)}_{slug(t)}.html") for e, t in H1B_EMPLOYER_TITLES],
         *[
             Static("sec", sec.format(cik, "PaymentsToAcquirePropertyPlantAndEquipment"), f"{k}_capex.json")
             for k, cik in SEC_CIKS.items()
