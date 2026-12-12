@@ -74,3 +74,18 @@
 - Decision: FY2024 $10.0M (NIST VCAT Jun 2024), FY2025 $10M central with range $10M-$18M (NIST VCAT Jun 2025: $18M of $857M for AI and quantum, no AISI split), FY2026 $11.0M (NIST VCAT Jun 2026 and House SST charter agree), FY2027 request $28.0M (NIST) or $27M (House charter).
 - Alternatives: secondary blog figure ($10M FY2026); FY2026 budget justification (no CAISI line in 92 pages).
 - Why: two primary sources agree for FY2026. FY2025 has no published split, so it is a bounded estimate.
+
+## 2026-12-12 Committed view is the headline
+- Decision: headline numbers use the award year (committed). A disbursed view (multi-year grants spread) is kept as a check.
+- Alternatives: disbursed as headline.
+- Why: funders report commitments, and 2025-2026 CG data exists only as commitments.
+
+## 2026-12-12 Unrecorded donors go in the high estimate only
+- Decision: high estimate adds bottom-up philanthropy x (1/0.59 - 1), from the 990 coverage check.
+- Alternatives: apply to central; ignore.
+- Why: the gap is measured, but part of it is timing and unpublished CG grants (already in CG self-report from 2024). Central stays on recorded money.
+
+## 2026-12-12 FLI counted from 990 expenses
+- Decision: FLI total functional expenses, score 2; 2022 ($379M, mostly transfers to affiliates) score 1.
+- Alternatives: leave FLI out (no grant database).
+- Why: FLI is a large AI safety funder with no public grant data. Its 990 is the only raw record.

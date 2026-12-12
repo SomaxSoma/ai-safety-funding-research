@@ -20,6 +20,7 @@ Deliver a reproducible repo, a markdown report and a plotly HTML report.
 - 2026-12-12: Gap fixes. CAISI numbers from CRS. CG self-reported totals saved (2024 $168M, 2025 $351M, 2026 >$1B). DOL raw LCA file waits on a manual save in the browser pane.
 - 2026-12-12: Step 3. `src/parse.py` (6,333 grants, 5 sources) and `src/classify.py` (taxonomy labels, transfers removed, 13 manual overrides). Audit in `research/classification_audit.md`: 90% class accuracy on a random sample; CG bottom-up 2024 = 84% of CG self-report.
 - 2026-12-12: Government lines in `data/clean/manual.csv` (file + page per figure). US CAISI: FY24 $10.0M, FY25 $10M (range 10-18), FY26 $11.0M, FY27 request $27-28M. UK AISI £66m/yr; Taskforce £100m (2023).
+- 2026-12-12: Step 4. `src/aggregate.py` -> `data/clean/annual.csv` (committed and disbursed views; low/central/high; 2025 USD). FLI added from 990s. Validation in `research/validation.md`: 990 coverage 59%; matches McAleese on SFF, LTFF, NSF; CG gap is definitional. Central: 2024 $332M, 2025 $476M, 2026 $1.1B (excl. labs).
 
 ## Current state
 Raw data on disk (rows):
@@ -40,5 +41,5 @@ Known gaps:
 - No public source for lab-internal safety spend.
 
 ## Next
-- Step 4: aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
+- Step 5: lab-internal safety spend estimate (headcount x loaded cost), then 2027 model and backtest; aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
 - Open: lab-internal safety spend has no public source. Plan is a headcount x salary estimate with a wide range.
