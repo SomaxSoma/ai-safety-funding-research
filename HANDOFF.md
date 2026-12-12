@@ -45,5 +45,6 @@ Known gaps:
 - No public source for lab-internal safety spend.
 
 ## Next
+- 2026-12-12: Commit emails rewritten to GitHub noreply (local git config set to it). Repo made public: https://github.com/SomaxSoma/ai-safety-funding-research
 - All planned steps done. Open: global scope; earlier DOL quarters; venture funding of safety startups; verify X leads (OpenAI Foundation grants). aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
 - Open: lab-internal safety spend has no public source. Plan is a headcount x salary estimate with a wide range.

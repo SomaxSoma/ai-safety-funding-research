@@ -114,3 +114,8 @@
 - Decision: Python writes the numbers as JSON into a template; Plotly.js draws charts and follows the viewer's light/dark theme.
 - Alternatives: Python plotly figures exported to HTML (one theme, heavy files); static PNGs via kaleido (needs a browser install, no hover).
 - Why: one source of numbers, interactive hover, theme-aware, small file. REPORT.md carries the same findings as text.
+
+## 2026-12-12 Repo made public, with noreply commit emails
+- Decision: rewrite all commit emails to the GitHub noreply address, force-push, then make the repo public.
+- Alternatives: make it public as is (personal email exposed); keep it private.
+- Why: user asked for a public repo and chose to hide the personal email first.
