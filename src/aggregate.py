@@ -33,6 +33,18 @@ CG_SELF_REPORT = {2024: 168e6, 2025: 351e6, 2026: 1000e6}
 # Grants in the data explain 59% of contributions that 13 safety nonprofits report on their 990s (33 org-years,
 # data/clean/validation_990.csv). The rest comes from donors with no public grant records. High estimate only.
 DATA_COVERAGE_OF_990 = 0.59
+# Lab-internal safety spend, 2025 (USD). No lab publishes it, so it is headcount x loaded cost, with stated assumptions.
+# Headcount: McAleese "AI Safety Field Growth Analysis 2025" (dedicated teams only, author says undercount):
+#   Anthropic 40, Google DeepMind 30 + 10 governance, OpenAI 15 + 10 governance, Meta 5 = 110.
+#   Central x2 and high x4 cover safeguards, red-team, alignment-science and policy staff outside "dedicated" teams (assumption).
+# Cost: base pay = median DOL H-1B filing for "Member of Technical Staff" at Anthropic and OpenAI, $300k (data/clean/h1b.csv).
+#   Loaded multiplier 1.4 (benefits, tax, office) / 2.0 (plus equity) / 3.5 (plus equity at current valuations and compute).
+# Earlier years: scaled back at 21%/yr, the census growth rate of technical safety FTEs.
+LAB_FTE_2025 = 110
+LAB_BASE_PAY = 300_000
+LAB_CASES: dict[Estimate, tuple[float, float]] = {"low": (1, 1.4), "central": (2, 2.0), "high": (4, 3.5)}
+LAB_GROWTH = 1.21
+
 PHILANTHROPY = (
     "Coefficient Giving",
     "SFF (Jaan Tallinn and others)",
@@ -140,6 +152,19 @@ def cg_top_down(p: Prices, g: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([keep, pd.DataFrame(rows)])
 
 
+def labs() -> pd.DataFrame:
+    """Lab estimate as score layers so low/central/high fall out of the same score rule."""
+    value = {e: LAB_FTE_2025 * fte_x * LAB_BASE_PAY * cost_x for e, (fte_x, cost_x) in LAB_CASES.items()}
+    layers = {3: value["low"], 2: value["central"] - value["low"], 1: value["high"] - value["central"]}
+    return pd.DataFrame(
+        [
+            {"year": y, "group": "AI labs internal (estimate)", "score": s, "usd": v * LAB_GROWTH ** (y - BASE_YEAR)}
+            for y in YEARS
+            for s, v in layers.items()
+        ]
+    )
+
+
 def unrecorded(rows: pd.DataFrame, view: View) -> pd.DataFrame:
     """Score-1 line (high estimate only) for philanthropy missing from grant databases."""
     self_reported = (
@@ -161,7 +186,7 @@ def annual(view: View) -> pd.DataFrame:
     g = grants(p, view)
     g = cg_top_down(p, g) if view == "committed" else g
     allrows = pd.concat([g, government(p)])
-    allrows = pd.concat([allrows, unrecorded(allrows, view)])
+    allrows = pd.concat([allrows, unrecorded(allrows, view), labs()])
     allrows = allrows[allrows.year.isin(YEARS)]
     out = [allrows[allrows.score >= MIN_SCORE[e]].groupby(["year", "group"]).usd.sum().rename(e) for e in ESTIMATES]
     return pd.concat(out, axis=1).fillna(0).reset_index().assign(view=view)

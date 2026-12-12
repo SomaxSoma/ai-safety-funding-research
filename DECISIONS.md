@@ -89,3 +89,13 @@
 - Decision: FLI total functional expenses, score 2; 2022 ($379M, mostly transfers to affiliates) score 1.
 - Alternatives: leave FLI out (no grant database).
 - Why: FLI is a large AI safety funder with no public grant data. Its 990 is the only raw record.
+
+## 2026-12-12 Lab-internal spend from census headcount x pay
+- Decision: McAleese 2025 census FTE (110) x multipliers 1/2/4, x $300k H-1B base x loaded 1.4/2.0/3.5.
+- Alternatives: reuse McAleese 2023 $32M; lab headcount share of total staff; leave labs out.
+- Why: census is the only org-by-org count; H-1B filings are primary pay data. Wide range shows the real uncertainty.
+
+## 2026-12-12 Forecast method chosen by backtest
+- Decision: pick the method with lowest median absolute error over 2018-2023 origins; bootstrap last five log growth rates for the band.
+- Alternatives: fixed CAGR; ARIMA; Monte Carlo on named scenarios.
+- Why: 12 data points do not support ARIMA. A backtest shows how wrong each method was, which a fixed choice does not.
