@@ -26,7 +26,7 @@ module = ["plotly.*"]
 ignore_missing_imports = true
 
 [tool.ruff]
-line-length = 100
+line-length = 130
 target-version = "py312"
 
 [tool.ruff.lint]

@@ -24,3 +24,23 @@
 - Decision: mypy strict with exhaustive-match, ruff with ALL rules, max complexity 6.
 - Alternatives: default rule sets.
 - Why: user asked for strict typing and few branches. Complexity cap enforces few branches.
+
+## 2026-12-12 Fetch design: one typed script, three job kinds
+- Decision: `src/fetch.py` with a union of Static, Paged, Linked jobs. Every file goes into a manifest with sha256. Existing files are never re-downloaded or edited.
+- Alternatives: one script per source; notebooks.
+- Why: one engine, three cases, about 200 lines. The manifest makes every number traceable to a URL and a byte hash.
+
+## 2026-12-12 h1bdata.info instead of raw DOL LCA files
+- Decision: use h1bdata.info employer and title pages.
+- Alternatives: DOL quarterly xlsx files.
+- Why: dol.gov returns 403 to scripts. h1bdata republishes the same filings with DOL case numbers, so rows stay traceable.
+
+## 2026-12-12 X used for leads only
+- Decision: X posts go to `research/x_signals.md` as leads. A number enters the data only after a primary source confirms it.
+- Alternatives: cite X posts directly.
+- Why: posts are high signal but not records. Primary sources can be checked.
+
+## 2026-12-12 Did not register for an OpenAlex API key
+- Decision: use the free shared budget.
+- Alternatives: register a key with the user's email.
+- Why: the needed queries are few (16). Registering would send the user's email to a third party.

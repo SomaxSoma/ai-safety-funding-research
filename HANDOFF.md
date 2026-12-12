@@ -16,11 +16,26 @@ Deliver a reproducible repo, a markdown report and a plotly HTML report.
 
 ## Done
 - 2026-12-12: Step 1. Repo, venv, strict lint config, taxonomy (`TAXONOMY.md`, `src/taxonomy.py`).
+- 2026-12-12: Step 2. Raw data fetched by `uv run python -m src.fetch` (537 files, 22 MB, `data/raw/manifest.csv` has URL + sha256). X leads in `research/x_signals.md`.
 
 ## Current state
-- Setup works. mypy strict and ruff pass. No data downloaded yet.
+Raw data on disk (rows):
+- Coefficient Giving (ex Open Philanthropy) grants CSV: 2,714 grants, 355 in "Navigating Transformative AI".
+- EA Funds grants: 1,694 (LTFF 700).
+- SFF recommendations: 588 rows, rounds 2019-Q3 to 2026.
+- ProPublica 990: 27 orgs. Latest filing year is 2024. 2025-2026 need other sources.
+- NSF: 951 unique awards (9 phrases). UKRI GtR: 388 projects with 388 fund records.
+- OpenAlex: paper counts by year, US+GB, 15 phrases plus all-works baseline.
+- H-1B (h1bdata.info, mirrors DOL LCA filings with case IDs): Anthropic 433, OpenAI 497, small orgs 0-20.
+- SEC: capex for MSFT/GOOGL/META/AMZN, R&D for 3 (Amazon uses another tag).
+- Epoch: notable models, AI companies. FRED: CPI-U, USD/GBP.
+- gov_docs: 6 UK pages, 1 CRS NIST page.
+
+Known gaps:
+- DOL raw LCA xlsx and commerce.gov / senate.gov PDFs return 403 to scripts.
+- h1bdata has no rows for Google DeepMind (files as Google LLC) or xAI (X.AI Corp).
+- No public source for lab-internal safety spend.
 
 ## Next
-- Step 2: fetch raw data into `data/raw/<source>/` with a manifest (URL, date, sha256).
-- Then: clean, dedupe, classify; aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
+- Step 3: clean, dedupe, classify; aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
 - Open: lab-internal safety spend has no public source. Plan is a headcount x salary estimate with a wide range.
