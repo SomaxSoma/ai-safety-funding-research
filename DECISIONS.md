@@ -69,3 +69,8 @@
 - Decision: use CG's own published commitments as the top-down figure where the public archive stops (after June 2025).
 - Alternatives: extrapolate the archive.
 - Why: CG publishes no individual grants after mid-2025. Its 2024 self-report ($168M) matches the archive within 16% ($140.7M), so the self-report is credible.
+
+## 2026-12-12 US AISI/CAISI series from NIST primary documents
+- Decision: FY2024 $10.0M (NIST VCAT Jun 2024), FY2025 $10M central with range $10M-$18M (NIST VCAT Jun 2025: $18M of $857M for AI and quantum, no AISI split), FY2026 $11.0M (NIST VCAT Jun 2026 and House SST charter agree), FY2027 request $28.0M (NIST) or $27M (House charter).
+- Alternatives: secondary blog figure ($10M FY2026); FY2026 budget justification (no CAISI line in 92 pages).
+- Why: two primary sources agree for FY2026. FY2025 has no published split, so it is a bounded estimate.

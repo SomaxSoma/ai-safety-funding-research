@@ -19,6 +19,7 @@ Deliver a reproducible repo, a markdown report and a plotly HTML report.
 - 2026-12-12: Step 2. Raw data fetched by `uv run python -m src.fetch` (537 files, 22 MB, `data/raw/manifest.csv` has URL + sha256). X leads in `research/x_signals.md`.
 - 2026-12-12: Gap fixes. CAISI numbers from CRS. CG self-reported totals saved (2024 $168M, 2025 $351M, 2026 >$1B). DOL raw LCA file waits on a manual save in the browser pane.
 - 2026-12-12: Step 3. `src/parse.py` (6,333 grants, 5 sources) and `src/classify.py` (taxonomy labels, transfers removed, 13 manual overrides). Audit in `research/classification_audit.md`: 90% class accuracy on a random sample; CG bottom-up 2024 = 84% of CG self-report.
+- 2026-12-12: Government lines in `data/clean/manual.csv` (file + page per figure). US CAISI: FY24 $10.0M, FY25 $10M (range 10-18), FY26 $11.0M, FY27 request $27-28M. UK AISI £66m/yr; Taskforce £100m (2023).
 
 ## Current state
 Raw data on disk (rows):
