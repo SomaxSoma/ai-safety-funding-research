@@ -11,9 +11,9 @@ Source: h1bdata.info mirror of DOL LCA disclosure data. Base pay excludes equity
 | Anthropic | 433 | $172k | $214k | $300k |
 | Google Research Engineer | 168 | $182k | $196k | $225k |
 | Google Research Scientist | 890 | $169k | $187k | $206k |
-| Safety nonprofits and startups (FAR, Redwood, MIRI, METR, CAIS, Goodfire) | 72 | $120k | $157k | $200k |
+| Safety nonprofits and startups (FAR, Redwood, MIRI, METR, CAIS, Goodfire) | 72 | $114k | $150k | $192k |
 
-- Safety nonprofits pay about 45% less base than OpenAI at the median, and lose more on equity.
+- Safety nonprofits pay about 46% less base than OpenAI at the median ($150k vs $280k), and lose more on equity.
 - The nonprofit median rose from $75-110k (2019-2021) to $180k (2025-2026). Money growth raised pay.
 - Anthropic median fell in 2025-2026 ($320k to $188-195k). Filings rose from 55 to 159-199. Hiring widened to non-research roles. This is a mix effect, not a pay cut.
 - Labs file almost every researcher as "Member of Technical Staff". Filings cannot separate safety staff from others.

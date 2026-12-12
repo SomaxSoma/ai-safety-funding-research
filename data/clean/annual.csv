@@ -41,7 +41,7 @@ year,group,low,central,high,view
 2024,SFF (Jaan Tallinn and others),15084675.84986514,24957068.90989935,24957068.90989935,committed
 2024,UK government (AISI),86576750.97431767,86576750.97431767,86576750.97431767,committed
 2024,UK science (UKRI),0.0,0.0,0.0,committed
-2024,US government (NIST AISI/CAISI),10263429.732856022,28120823.468543857,28120823.468543857,committed
+2024,US government (NIST AISI/CAISI),10263429.732856022,10263429.732856022,10263429.732856022,committed
 2024,US science (NSF),764827.704663511,14617100.676153526,14617100.676153526,committed
 2025,AI labs internal (estimate),46200000.0,132000000.0,462000000.0,committed
 2025,Coefficient Giving,261903589.10342166,351000000.0,365880227.0897385,committed
@@ -60,32 +60,33 @@ year,group,low,central,high,view
 2026,US government (NIST AISI/CAISI),10640581.021187264,10640581.021187264,54170230.653316975,committed
 2026,US science (NSF),2487260.964166755,2487260.964166755,2487260.964166755,committed
 2015,Coefficient Giving,0.0,1611156.137799903,1611156.137799903,committed
-2015,US government (NIST AISI/CAISI),0.0,2315780.1955493805,2315780.1955493805,committed
-2016,US government (NIST AISI/CAISI),0.0,3639677.1141629857,3639677.1141629857,committed
+2015,Future of Life Institute,0.0,2315780.1955493805,2315780.1955493805,committed
+2016,Future of Life Institute,0.0,3639677.1141629857,3639677.1141629857,committed
 2017,EA Funds (LTFF),0.0,19489.439122273936,19489.439122273936,committed
-2017,US government (NIST AISI/CAISI),0.0,2564055.199300828,2564055.199300828,committed
+2017,Future of Life Institute,0.0,2564055.199300828,2564055.199300828,committed
 2018,EA Funds (other),0.0,205153.3573525453,205153.3573525453,committed
-2018,US government (NIST AISI/CAISI),0.0,3836102.3653365225,3836102.3653365225,committed
+2018,Future of Life Institute,0.0,3836102.3653365225,3836102.3653365225,committed
 2019,EA Funds (other),0.0,113343.55178566935,113343.55178566935,committed
-2019,US government (NIST AISI/CAISI),0.0,1610215.1684431117,1610215.1684431117,committed
+2019,Future of Life Institute,0.0,1610215.1684431117,1610215.1684431117,committed
 2020,EA Funds (other),0.0,99503.11216680614,99503.11216680614,committed
-2020,US government (NIST AISI/CAISI),0.0,583099.4313976027,583099.4313976027,committed
+2020,Future of Life Institute,0.0,583099.4313976027,583099.4313976027,committed
 2021,EA Funds (other),0.0,744539.2601666087,744539.2601666087,committed
-2021,US government (NIST AISI/CAISI),0.0,19088835.39105287,19088835.39105287,committed
+2021,Future of Life Institute,0.0,19088835.39105287,19088835.39105287,committed
+2023,Future of Life Institute,0.0,17241975.653392438,17241975.653392438,committed
 2023,UK government (AISI),0.0,131446232.85924028,131446232.85924028,committed
-2023,US government (NIST AISI/CAISI),0.0,17241975.653392438,17241975.653392438,committed
+2024,Future of Life Institute,0.0,17857393.735687833,17857393.735687833,committed
 2025,EA Funds (other),0.0,455474.0,455474.0,committed
-2015,"Unrecorded donors (990 gap, high only)",0.0,0.0,1119616.977115187,committed
-2016,"Unrecorded donors (990 gap, high only)",0.0,0.0,6119034.12953982,committed
-2017,"Unrecorded donors (990 gap, high only)",0.0,0.0,12173742.112398898,committed
-2018,"Unrecorded donors (990 gap, high only)",0.0,0.0,15986081.656233925,committed
-2019,"Unrecorded donors (990 gap, high only)",0.0,0.0,7965211.527385007,committed
-2020,"Unrecorded donors (990 gap, high only)",0.0,0.0,18808346.013682336,committed
-2021,"Unrecorded donors (990 gap, high only)",0.0,0.0,40478185.39454603,committed
-2022,US government (NIST AISI/CAISI),0.0,0.0,417047696.14749783,committed
+2015,"Unrecorded donors (990 gap, high only)",0.0,0.0,2728887.9604630624,committed
+2016,"Unrecorded donors (990 gap, high only)",0.0,0.0,8648301.276670031,committed
+2017,"Unrecorded donors (990 gap, high only)",0.0,0.0,13955543.183099475,committed
+2018,"Unrecorded donors (990 gap, high only)",0.0,0.0,18651847.706722017,committed
+2019,"Unrecorded donors (990 gap, high only)",0.0,0.0,9084174.61054039,committed
+2020,"Unrecorded donors (990 gap, high only)",0.0,0.0,19213550.70329762,committed
+2021,"Unrecorded donors (990 gap, high only)",0.0,0.0,53743308.29341328,committed
+2022,Future of Life Institute,0.0,0.0,417047696.14749783,committed
 2022,"Unrecorded donors (990 gap, high only)",0.0,0.0,78037038.55432011,committed
-2023,"Unrecorded donors (990 gap, high only)",0.0,0.0,80492444.99038175,committed
-2024,"Unrecorded donors (990 gap, high only)",0.0,0.0,21137261.92080319,committed
+2023,"Unrecorded donors (990 gap, high only)",0.0,0.0,92474156.88511209,committed
+2024,"Unrecorded donors (990 gap, high only)",0.0,0.0,33546637.22865406,committed
 2025,"Unrecorded donors (990 gap, high only)",0.0,0.0,17258009.084745765,committed
 2026,"Unrecorded donors (990 gap, high only)",0.0,0.0,24387948.40504024,committed
 2015,AI labs internal (estimate),6867335.614715441,19620958.899186973,68673356.1471544,disbursed
@@ -131,7 +132,7 @@ year,group,low,central,high,view
 2024,SFF (Jaan Tallinn and others),15084675.84986514,24957068.90989935,24957068.90989935,disbursed
 2024,UK government (AISI),86576750.97431767,86576750.97431767,86576750.97431767,disbursed
 2024,UK science (UKRI),969412.9983489765,969412.9983489765,969412.9983489765,disbursed
-2024,US government (NIST AISI/CAISI),10263429.732856022,28120823.468543857,28120823.468543857,disbursed
+2024,US government (NIST AISI/CAISI),10263429.732856022,10263429.732856022,10263429.732856022,disbursed
 2024,US science (NSF),805406.5860183445,5603258.189977241,5603258.189977241,disbursed
 2025,AI labs internal (estimate),46200000.0,132000000.0,462000000.0,disbursed
 2025,Coefficient Giving,90818502.2,132168011.95,134942786.95,disbursed
@@ -150,31 +151,32 @@ year,group,low,central,high,view
 2026,US government (NIST AISI/CAISI),10640581.021187264,10640581.021187264,54170230.653316975,disbursed
 2026,US science (NSF),1469941.2272533746,6162488.677484692,6162488.677484692,disbursed
 2015,Coefficient Giving,0.0,1611156.137799903,1611156.137799903,disbursed
-2015,US government (NIST AISI/CAISI),0.0,2315780.1955493805,2315780.1955493805,disbursed
-2016,US government (NIST AISI/CAISI),0.0,3639677.1141629857,3639677.1141629857,disbursed
+2015,Future of Life Institute,0.0,2315780.1955493805,2315780.1955493805,disbursed
+2016,Future of Life Institute,0.0,3639677.1141629857,3639677.1141629857,disbursed
 2017,EA Funds (LTFF),0.0,19489.439122273936,19489.439122273936,disbursed
-2017,US government (NIST AISI/CAISI),0.0,2564055.199300828,2564055.199300828,disbursed
+2017,Future of Life Institute,0.0,2564055.199300828,2564055.199300828,disbursed
 2018,EA Funds (other),0.0,205153.3573525453,205153.3573525453,disbursed
-2018,US government (NIST AISI/CAISI),0.0,3836102.3653365225,3836102.3653365225,disbursed
+2018,Future of Life Institute,0.0,3836102.3653365225,3836102.3653365225,disbursed
 2019,EA Funds (other),0.0,113343.55178566935,113343.55178566935,disbursed
-2019,US government (NIST AISI/CAISI),0.0,1610215.1684431117,1610215.1684431117,disbursed
+2019,Future of Life Institute,0.0,1610215.1684431117,1610215.1684431117,disbursed
 2020,EA Funds (other),0.0,99503.11216680614,99503.11216680614,disbursed
-2020,US government (NIST AISI/CAISI),0.0,583099.4313976027,583099.4313976027,disbursed
+2020,Future of Life Institute,0.0,583099.4313976027,583099.4313976027,disbursed
 2021,EA Funds (other),0.0,744539.2601666087,744539.2601666087,disbursed
-2021,US government (NIST AISI/CAISI),0.0,19088835.39105287,19088835.39105287,disbursed
+2021,Future of Life Institute,0.0,19088835.39105287,19088835.39105287,disbursed
+2023,Future of Life Institute,0.0,17241975.653392438,17241975.653392438,disbursed
 2023,UK government (AISI),0.0,131446232.85924028,131446232.85924028,disbursed
-2023,US government (NIST AISI/CAISI),0.0,17241975.653392438,17241975.653392438,disbursed
+2024,Future of Life Institute,0.0,17857393.735687833,17857393.735687833,disbursed
 2025,EA Funds (other),0.0,455474.0,455474.0,disbursed
-2015,"Unrecorded donors (990 gap, high only)",0.0,0.0,1119616.977115187,disbursed
-2016,"Unrecorded donors (990 gap, high only)",0.0,0.0,5946615.064624337,disbursed
-2017,"Unrecorded donors (990 gap, high only)",0.0,0.0,9976256.58476797,disbursed
-2018,"Unrecorded donors (990 gap, high only)",0.0,0.0,8374435.103413937,disbursed
-2019,"Unrecorded donors (990 gap, high only)",0.0,0.0,11159845.142258633,disbursed
-2020,"Unrecorded donors (990 gap, high only)",0.0,0.0,24461165.59985901,disbursed
-2021,"Unrecorded donors (990 gap, high only)",0.0,0.0,26919542.693123672,disbursed
-2022,US government (NIST AISI/CAISI),0.0,0.0,417047696.14749783,disbursed
+2015,"Unrecorded donors (990 gap, high only)",0.0,0.0,2728887.9604630624,disbursed
+2016,"Unrecorded donors (990 gap, high only)",0.0,0.0,8475882.21175455,disbursed
+2017,"Unrecorded donors (990 gap, high only)",0.0,0.0,11758057.655468546,disbursed
+2018,"Unrecorded donors (990 gap, high only)",0.0,0.0,11040201.153902028,disbursed
+2019,"Unrecorded donors (990 gap, high only)",0.0,0.0,12278808.225414015,disbursed
+2020,"Unrecorded donors (990 gap, high only)",0.0,0.0,24866370.289474294,disbursed
+2021,"Unrecorded donors (990 gap, high only)",0.0,0.0,40184665.591990925,disbursed
+2022,Future of Life Institute,0.0,0.0,417047696.14749783,disbursed
 2022,"Unrecorded donors (990 gap, high only)",0.0,0.0,62589796.793107376,disbursed
-2023,"Unrecorded donors (990 gap, high only)",0.0,0.0,92514504.36115003,disbursed
-2024,"Unrecorded donors (990 gap, high only)",0.0,0.0,114099938.15420577,disbursed
+2023,"Unrecorded donors (990 gap, high only)",0.0,0.0,104496216.25588037,disbursed
+2024,"Unrecorded donors (990 gap, high only)",0.0,0.0,126509313.46205665,disbursed
 2025,"Unrecorded donors (990 gap, high only)",0.0,0.0,109103576.71101697,disbursed
 2026,"Unrecorded donors (990 gap, high only)",0.0,0.0,67969100.03829502,disbursed

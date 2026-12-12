@@ -109,3 +109,8 @@
 - Decision: add python-calamine (project venv only) and read the xlsx with pandas.
 - Alternatives: openpyxl (slower on 80 MB); stdlib zip/xml parser (more code); skip the file.
 - Why: user approved; fastest reader, one line of code. Raw file shows pay ranges that h1bdata hides.
+
+## 2026-12-12 Report as one HTML page drawn by Plotly.js from embedded data
+- Decision: Python writes the numbers as JSON into a template; Plotly.js draws charts and follows the viewer's light/dark theme.
+- Alternatives: Python plotly figures exported to HTML (one theme, heavy files); static PNGs via kaleido (needs a browser install, no hover).
+- Why: one source of numbers, interactive hover, theme-aware, small file. REPORT.md carries the same findings as text.

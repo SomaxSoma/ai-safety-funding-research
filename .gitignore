@@ -12,3 +12,6 @@ __pycache__/
 # large raw downloads are cached locally, manifest is committed
 data/raw/**/*.zip
 data/raw/**/*.xlsx
+
+report/_preview.html
+.claude/

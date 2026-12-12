@@ -19,8 +19,8 @@ No lab publishes this number. The estimate is headcount x loaded cost. All input
 ## Totals with labs (committed view, $M 2025)
 | Year | Low | Central | High |
 |---|---|---|---|
-| 2023 | 106 | 364 | 673 |
-| 2024 | 258 | 441 | 739 |
+| 2023 | 106 | 364 | 685 |
+| 2024 | 258 | 441 | 751 |
 | 2025 | 424 | 608 | 970 |
 | 2026 | 895 | 1,260 | 1,768 |
 
@@ -42,7 +42,7 @@ Script: `src/forecast.py`. Funded money (philanthropy + government) is forecast.
 |---|---|---|---|---|---|---|
 | Low | 858 | 858 | 1,447 | 2,487 | 68 | 925 |
 | Central | 1,334 | 1,334 | 1,598 | 2,682 | 193 | 1,528 |
-| High | 1,825 | 698 | 1,723 | 4,310 | 676 | 2,501 |
+| High | 1,750 | 722 | 1,665 | 4,004 | 676 | 2,427 |
 
 - Central total 2027: about $1.5B (point) to $1.8B (p50 + labs). 80% band for funded money: $1.3B to $2.7B.
 - Interval method: resample the last five yearly log growth rates. Only five rates exist, so the band is rough.

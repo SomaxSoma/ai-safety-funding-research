@@ -24,6 +24,7 @@ Deliver a reproducible repo, a markdown report and a plotly HTML report.
 - 2026-12-12: Step 5. Lab-internal estimate (census FTE x H-1B pay x loaded cost; 2025 central $132M). `src/forecast.py`: backtest picks log-linear (MdAPE 40%, bias -35%). 2027 central total ~$1.5B point, funded p10-p90 $1.3-2.7B. Notes in `research/labs_and_forecast.md`. DOL LCA FY2026 Q4 xlsx saved by user, in manifest, not committed (gitignored, 80 MB).
 - 2026-12-12: Step 6. `src/careers.py`: H-1B pay by employer group, OpenAlex paper counts, funding per census FTE ($556k central 2025). Notes in `research/careers_and_impact.md`.
 - 2026-12-12: DOL LCA FY2026 Q4 parsed with python-calamine (user approved). Lab pay ranges: OpenAI $250-460k, Anthropic $193-350k. Confirms $300k base in lab estimate. Needs the xlsx in data/raw/dol_lca/ to rerun (not in git).
+- 2026-12-12: Step 7. `src/report.py` + `report/template.html` -> `report/index.html` (Plotly 2.35.2 from CDN). `REPORT.md` summary. Published as private artifact https://claude.ai/artifact/7pPuZGsEASNdBhdyMXDy5A. Fixed bug: FLI rows were labelled US government (totals unaffected; high estimate moved slightly). Nonprofit median pay corrected to $150k.
 
 ## Current state
 Raw data on disk (rows):
@@ -44,5 +45,5 @@ Known gaps:
 - No public source for lab-internal safety spend.
 
 ## Next
-- Step 7: plotly charts, markdown + HTML report, private artifact. aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
+- All planned steps done. Open: global scope; earlier DOL quarters; venture funding of safety startups; verify X leads (OpenAI Foundation grants). aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
 - Open: lab-internal safety spend has no public source. Plan is a headcount x salary estimate with a wide range.

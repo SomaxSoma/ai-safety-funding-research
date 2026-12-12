@@ -113,6 +113,13 @@ def grants(p: Prices, view: View) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+FUNDER_GROUP = {
+    "NIST": "US government (NIST AISI/CAISI)",
+    "DSIT": "UK government (AISI)",
+    "Future of Life Institute": "Future of Life Institute",
+}
+
+
 def government(p: Prices) -> pd.DataFrame:
     """manual.csv rows. CAISI component overlaps the broad NIST AI line, so the broad line keeps only the remainder."""
     m = pd.read_csv(CLEAN / "manual.csv")
@@ -122,7 +129,7 @@ def government(p: Prices) -> pd.DataFrame:
     return pd.DataFrame(
         {
             "year": m.year,
-            "group": m.country.map({"US": "US government (NIST AISI/CAISI)", "UK": "UK government (AISI)"}),
+            "group": m.funder.map(FUNDER_GROUP),
             "score": m.score,
             "usd": [p.real_usd(a, c, y) for a, c, y in zip(m.amount, m.currency, m.year, strict=True)],
         }
