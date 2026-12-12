@@ -146,7 +146,8 @@ H1B_TITLES = ["ALIGNMENT", "AI SAFETY", "INTERPRETABILITY", "TRUST AND SAFETY", 
 
 SEC_CIKS = {"msft": 789019, "googl": 1652044, "meta": 1326801, "amzn": 1018724}
 
-# Primary documents with no API. Numbers are read from these by hand into data/clean/manual.csv.
+# Primary documents with no API (government budgets, funder self-reports).
+# Numbers are read from these by hand into data/clean/manual.csv.
 DOCS = {
     "uk_aisi_about.html": "https://www.aisi.gov.uk/about",
     "uk_aisi_grants.html": "https://www.aisi.gov.uk/grants",
@@ -155,8 +156,9 @@ DOCS = {
     "uk_alignment_project.html": "https://alignmentproject.aisi.gov.uk/",
     "uk_85m_challenge_fund.html": "https://www.gov.uk/government/news/cutting-edge-research-on-ai-security-bolstered-with-new-challenge-fund-to-ramp-up-public-trust-and-adoption",
     "us_crs_nist_fy2027.html": "https://www.everycrsreport.com/files/2026-11-18_IF13355_e582ee3e9ac20ecd8f6f41263f7fd78ad0accc77.html",
-    "us_nist_fy2026_cbj.pdf": "https://www.commerce.gov/sites/default/files/2025-06/NIST-NTIS-FY2026-Congressional-Budget-Submission.pdf",
-    "us_senate_cjs_fy26.pdf": "https://www.appropriations.senate.gov/imo/media/doc/FY26%20CJS%20Senate%20Bill%20Summary.pdf",
+    "cg_urgently_scaling_2026.html": "https://coefficientgiving.org/research/were-urgently-scaling-our-work-on-ai-and-biosecurity/",
+    "cg_approach_ai_safety_2025.html": "https://coefficientgiving.org/research/our-approach-to-ai-safety-and-security/",
+    "cg_fund_ntai.html": "https://coefficientgiving.org/funds/navigating-transformative-ai/",
 }
 
 
@@ -199,7 +201,7 @@ def jobs() -> list[Job]:
             for k, cik in SEC_CIKS.items()
         ],
         *[Static("sec", sec.format(cik, "ResearchAndDevelopmentExpense"), f"{k}_rnd.json") for k, cik in SEC_CIKS.items()],
-        *[Static("gov_docs", url, file) for file, url in DOCS.items()],
+        *[Static("docs", url, file) for file, url in DOCS.items()],
     ]
 
 

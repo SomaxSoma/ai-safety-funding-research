@@ -49,3 +49,23 @@
 - Decision: CAISI numbers come from CRS IF13355 (FY2026 enacted AI measurement $56M; FY2027 request $73M incl. $16M CAISI; House FY2027 up to $15M CAISI). Senate FY26 summary gives NIST total only ($1.605B), no CAISI line. Amazon tech expense is not in SEC XBRL, so Amazon uses capex only.
 - Alternatives: NIST FY2026 budget PDF (commerce.gov sits behind a Cloudflare human check); spoofed browser downloads (refused).
 - Why: CRS is a primary congressional source and covers the lines needed.
+
+## 2026-12-12 General support uses the org's primary focus, not % splits
+- Decision: a general-support grant takes the recipient org's main subdomain and a score for how much of the org is Class 4 (ORGS in `src/classify.py`).
+- Alternatives: per-org percentage splits from 990 program descriptions (the original Class 5 plan).
+- Why: 990s describe programs in prose, not dollars by topic. Splits would be invented precision. Score 1-3 captures the main uncertainty (e.g. CSET and CNAS score 1, so they count only in the high estimate).
+
+## 2026-12-12 Scope is the funder's country
+- Decision: count money from US and UK funders, wherever it goes.
+- Alternatives: count by recipient country.
+- Why: the question is how much money flows into AI safety. All funders in the data are US or UK. Grants to Canada (MILA) or Israel are small and are noted.
+
+## 2026-12-12 Science funders need safety words in the title
+- Decision: NSF and UKRI grants are Class 4 only with a core safety term or general interpretability in the title, or NSF SLES (score 2).
+- Alternatives: search the full abstract.
+- Why: the audit found abstracts use safety words loosely (adult education, cyber workforce, cell biology).
+
+## 2026-12-12 Coefficient Giving 2025-2026 from self-report
+- Decision: use CG's own published commitments as the top-down figure where the public archive stops (after June 2025).
+- Alternatives: extrapolate the archive.
+- Why: CG publishes no individual grants after mid-2025. Its 2024 self-report ($168M) matches the archive within 16% ($140.7M), so the self-report is credible.

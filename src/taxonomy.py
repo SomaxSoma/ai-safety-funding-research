@@ -1,4 +1,4 @@
-"""Typed taxonomy. See TAXONOMY.md. Only Class 4 rows count toward the safety total."""
+"""Typed taxonomy. See TAXONOMY.md. Only Safety rows count toward the safety total."""
 
 from dataclasses import dataclass
 from typing import Literal
@@ -26,48 +26,51 @@ Subdomain = Literal[
     "strategy_forecasting",
     "ai_welfare",
     "field_building",
+    "unspecified",  # Class 4 by funder intent, topic not stated
 ]
 Score = Literal[1, 2, 3]
-Confidence = Literal["high", "medium", "low"]
+Estimate = Literal["low", "central", "high"]
+MIN_SCORE: dict[Estimate, Score] = {"low": 3, "central": 2, "high": 1}
 
 
 @dataclass(frozen=True, slots=True)
-class Ethics:
+class Ethics:  # Class 1
     kind: Literal["ethics"] = "ethics"
 
 
 @dataclass(frozen=True, slots=True)
-class Reliability:
+class Reliability:  # Class 2
     kind: Literal["reliability"] = "reliability"
 
 
 @dataclass(frozen=True, slots=True)
-class Capabilities:
+class Capabilities:  # Class 3
     kind: Literal["capabilities"] = "capabilities"
 
 
 @dataclass(frozen=True, slots=True)
-class Safety:
+class Safety:  # Class 4
     subdomain: Subdomain
     score: Score
     kind: Literal["safety"] = "safety"
 
 
 @dataclass(frozen=True, slots=True)
-class GeneralSupport:
-    org: str  # split later by data/clean/org_splits.csv
-    kind: Literal["general_support"] = "general_support"
+class NotAI:  # outside the AI taxonomy (animal welfare, global health, ...)
+    kind: Literal["not_ai"] = "not_ai"
 
 
-Label = Ethics | Reliability | Capabilities | Safety | GeneralSupport
-Estimate = Literal["low", "central", "high"]
+@dataclass(frozen=True, slots=True)
+class Transfer:  # funder-to-funder money; counted once at the final recipient
+    kind: Literal["transfer"] = "transfer"
 
-MIN_SCORE: dict[Estimate, Score] = {"low": 3, "central": 2, "high": 1}
+
+Label = Ethics | Reliability | Capabilities | Safety | NotAI | Transfer
 
 
 def counts_as_safety(label: Label, estimate: Estimate) -> bool:
     match label:
         case Safety(score=s):
             return s >= MIN_SCORE[estimate]
-        case Ethics() | Reliability() | Capabilities() | GeneralSupport():
+        case Ethics() | Reliability() | Capabilities() | NotAI() | Transfer():
             return False

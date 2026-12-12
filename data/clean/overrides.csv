@@ -1,0 +1,14 @@
+id,kind,subdomain,score,reason
+cg729,safety,alignment_training,3,CHAI (Center for Human-Compatible AI) at UC Berkeley; value alignment research
+cg944,safety,alignment_training,3,CHAI founding grant 2016; value alignment research
+cg1325,safety,strategy_forecasting,2,MIT FutureTech AI trends research; informs timelines but broad economics scope
+cg1090,safety,strategy_forecasting,2,MIT FutureTech AI trends research (2025)
+cg1502,safety,strategy_forecasting,2,MIT FutureTech AI trends research (2023)
+cg1917,safety,strategy_forecasting,1,Metaculus general forecasting platform; AI is one topic of many
+cg1667,safety,strategy_forecasting,1,Metaculus general forecasting platform; keyword rule wrongly gave biorisk
+cg1494,safety,strategy_forecasting,1,Metaculus general forecasting platform; keyword rule wrongly gave biorisk
+cg2456,safety,strategy_forecasting,2,Forecasting Research Institute; x-risk forecasting broader than AI
+cg2508,safety,strategy_forecasting,2,Forecasting Research Institute science of forecasting; broader than AI
+cg542,safety,unspecified,1,CEA discretionary fund; general longtermist use not AI specific
+cg1506,safety,biorisk,2,FutureHouse biology R&D benchmarks; bio capability evaluation
+cg1402,capabilities,,0,LLM replication games are meta-science on social science replication; no safety framing (audit sample)

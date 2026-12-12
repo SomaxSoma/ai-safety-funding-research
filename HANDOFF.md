@@ -17,6 +17,8 @@ Deliver a reproducible repo, a markdown report and a plotly HTML report.
 ## Done
 - 2026-12-12: Step 1. Repo, venv, strict lint config, taxonomy (`TAXONOMY.md`, `src/taxonomy.py`).
 - 2026-12-12: Step 2. Raw data fetched by `uv run python -m src.fetch` (537 files, 22 MB, `data/raw/manifest.csv` has URL + sha256). X leads in `research/x_signals.md`.
+- 2026-12-12: Gap fixes. CAISI numbers from CRS. CG self-reported totals saved (2024 $168M, 2025 $351M, 2026 >$1B). DOL raw LCA file waits on a manual save in the browser pane.
+- 2026-12-12: Step 3. `src/parse.py` (6,333 grants, 5 sources) and `src/classify.py` (taxonomy labels, transfers removed, 13 manual overrides). Audit in `research/classification_audit.md`: 90% class accuracy on a random sample; CG bottom-up 2024 = 84% of CG self-report.
 
 ## Current state
 Raw data on disk (rows):
@@ -37,5 +39,5 @@ Known gaps:
 - No public source for lab-internal safety spend.
 
 ## Next
-- Step 3: clean, dedupe, classify; aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
+- Step 4: aggregate and validate; 2027 model and backtest; careers and impact; charts and report.
 - Open: lab-internal safety spend has no public source. Plan is a headcount x salary estimate with a wide range.
