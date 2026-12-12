@@ -1,0 +1,14 @@
+# secrets
+.env
+.env.*
+*.key
+*credentials*.json
+# python
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+# large raw downloads are cached locally, manifest is committed
+data/raw/**/*.zip
+data/raw/**/*.xlsx
